@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Moovit — Mirela Proença</title>
+  <meta name="description" content="Moovit: a heuristic evaluation of the public transit app. Academic study by Mirela Proença." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="about.css" />
+  <link rel="stylesheet" href="projects.css" />
+</head>
+<body>
+  <div class="layout">
+
+    <!-- ========== SIDEBAR ========== -->
+    <aside class="sidebar">
+      <a href="index.html" class="profile">
+        <img class="profile__photo" src="assets/mirela.jpeg" alt="Foto de Mirela Proença" />
+        <div class="profile__info">
+          <strong class="profile__name">Mirela Proença</strong>
+          <span class="profile__role">Product designer</span>
+        </div>
+      </a>
+
+      <nav class="nav" aria-label="Navegação principal">
+        <a href="index.html" class="nav__item">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-6h4v6"/></svg>
+          <span>Home</span>
+        </a>
+        <a href="about.html" class="nav__item">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.8-4 3.7-6 7.5-6s6.7 2 7.5 6"/></svg>
+          <span>Resume</span>
+        </a>
+        <a href="projects.html" class="nav__item nav__item--active" aria-current="page">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5V19h18V8.5H11L9 6H3z"/><path d="M3 10.5h18"/></svg>
+          <span>Projects</span>
+        </a>
+        <a href="contact.html" class="nav__item">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3 6 9 7 9-7"/></svg>
+          <span>Contact</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- ========== CONTEÚDO ========== -->
+    <main class="main">
+      <a href="projects.html" class="back">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg>
+        Back to gallery
+      </a>
+
+      <div class="case">
+
+        <!-- Cabeçalho -->
+        <header class="project-head">
+          <h1 class="hero__title">Moovit</h1>
+          <h2 class="hero__subtitle">Heuristic evaluation study</h2>
+          <p class="hero__text">
+            A heuristic evaluation of Moovit, the public transit app, looking for usability problems and suggesting how to fix them.
+          </p>
+
+          <dl class="meta">
+            <div class="meta__item"><dt class="meta__label">Year</dt><dd class="meta__value">2026</dd></div>
+            <div class="meta__item"><dt class="meta__label">Role</dt><dd class="meta__value">UX evaluator</dd></div>
+            <div class="meta__item"><dt class="meta__label">Method</dt><dd class="meta__value">Heuristic evaluation</dd></div>
+            <div class="meta__item"><dt class="meta__label">Format</dt><dd class="meta__value">Academic project</dd></div>
+          </dl>
+
+          <div style="margin-top: var(--space-4)">
+            <a href="https://www.behance.net/gallery/251568669/Estudo-Avaliacao-Heuristica-Moovit" class="btn btn--outline" target="_blank" rel="noopener noreferrer">
+              View on Behance
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6"/><path d="M8 6h10v10"/></svg>
+            </a>
+          </div>
+
+          <figure class="cover">
+            <img src="assets/projects/moovit-cover.jpg" alt="Moovit project cover" />
+          </figure>
+        </header>
+
+        <!-- Visão geral -->
+        <section class="block" aria-labelledby="overview-title">
+          <h2 id="overview-title" class="block__title">Overview</h2>
+          <div class="prose">
+            <p>Moovit is a public transit app that helps people plan routes, find nearby stations and check when the next bus arrives.</p>
+            <p>In this academic study, we evaluated the app against usability principles. For each problem, we described what happens, what it causes for the user, how severe it is and how it could be solved.</p>
+          </div>
+        </section>
+
+        <!-- Papel e método -->
+        <section class="duo" aria-label="Meu papel e método">
+          <article class="note note--filled">
+            <h2 class="note__title">My role</h2>
+            <p>I identified and analyzed the two problems below: the information overload on the home screen and the ambiguous search results.</p>
+          </article>
+          <article class="note">
+            <h2 class="note__title">The method</h2>
+            <p>Each problem is linked to the principle it breaks, rated by severity, and paired with a suggested solution.</p>
+          </article>
+        </section>
+
+        <!-- Problemas encontrados -->
+        <section class="block" aria-labelledby="findings-title">
+          <h2 id="findings-title" class="block__title">Problems I found</h2>
+
+          <article class="finding">
+            <figure class="screen">
+              <div class="screen__img"><img src="assets/projects/moovit-phone-1.png" alt="Moovit home screen with the station card, a promo banner and an ad highlighted" loading="lazy" /></div>
+              <figcaption>Home screen</figcaption>
+            </figure>
+            <div class="finding__body">
+              <h3 class="finding__title">01. Too much information on the home screen</h3>
+              <dl class="meta">
+                <div class="meta__item"><dt class="meta__label">Principle broken</dt><dd class="meta__value">Workload: information density</dd></div>
+                <div class="meta__item"><dt class="meta__label">Severity</dt><dd class="meta__value">Medium</dd></div>
+              </dl>
+              <div class="prose">
+                <p><strong>What happens:</strong> The search field should be the main element, but it competes for attention with the station card, many visual indicators and a promo banner. All this makes it harder to focus on the main task: searching for a destination.</p>
+                <p><strong>Why it matters:</strong> People take longer to start, because they first need to work out what matters on the screen. Filtering relevant information from so many elements adds cognitive effort, and secondary content like the banner is distracting.</p>
+                <p><strong>Suggested fix:</strong> Reduce or delay secondary elements such as promotions until after the search. Simplify the station card to the essentials, and make the search field stand out with more contrast or space around it.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="finding">
+            <figure class="screen">
+              <div class="screen__img"><img src="assets/projects/moovit-phone-2.png" alt="Search results for Shopping Barigui, with the mall and stores inside it shown the same way" loading="lazy" /></div>
+              <figcaption>Search results</figcaption>
+            </figure>
+            <div class="finding__body">
+              <h3 class="finding__title">02. Ambiguous search results</h3>
+              <dl class="meta">
+                <div class="meta__item"><dt class="meta__label">Principle broken</dt><dd class="meta__value">Compatibility</dd></div>
+                <div class="meta__item"><dt class="meta__label">Severity</dt><dd class="meta__value">High</dd></div>
+              </dl>
+              <div class="prose">
+                <p><strong>What happens:</strong> Searching for "shopping barigui" returns the mall and the stores and restaurants inside it, all shown the same way. Nothing sets the main destination apart, which breaks what people expect: to find it right away.</p>
+                <p><strong>Why it matters:</strong> People may hesitate over which option is right, pick the wrong place and take longer to decide, which leads to frustration.</p>
+                <p><strong>Suggested fix:</strong> Show the main destination first and make it easy to spot, with a different size, color or a "main" label. Group the other results under a category like "inside this place".</p>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Quadros originais da análise -->
+        <section class="block" aria-labelledby="boards-title">
+          <h2 id="boards-title" class="block__title">The analysis boards</h2>
+          <div class="flow">
+            <img src="assets/projects/moovit-1.png" alt="Analysis board for problem 01, in Portuguese" loading="lazy" />
+          </div>
+          <div class="flow" style="margin-top: var(--space-3)">
+            <img src="assets/projects/moovit-2.png" alt="Analysis board for problem 02, in Portuguese" loading="lazy" />
+          </div>
+        </section>
+
+        <!-- Navegação entre projetos (o último volta para o primeiro) -->
+        <nav class="next" aria-label="Outros projetos">
+          <a href="projects.html" class="btn btn--outline">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg>
+            Back to gallery
+          </a>
+          <a href="cleck.html" class="btn btn--primary">
+            Next: Cleck!
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6"/><path d="M8 6h10v10"/></svg>
+          </a>
+        </nav>
+
+      </div>
+    </main>
+  </div>
+  <script src="i18n.js"></script>
+</body>
+</html>

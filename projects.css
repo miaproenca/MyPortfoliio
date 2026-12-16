@@ -228,6 +228,32 @@
   height: 24px;
 }
 
+/* problemas de uma avaliação: print do app ao lado da análise */
+.finding {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.finding + .finding {
+  margin-top: var(--space-5);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--line);
+}
+
+.finding__title {
+  margin: 0 0 var(--space-2);
+  font-size: var(--fs-h3);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--blue);
+}
+
+.finding__body { display: grid; gap: var(--space-3); }
+
+.finding__body .meta { margin: 0; }
+
 /* anterior / próximo */
 .next {
   display: flex;
@@ -243,6 +269,8 @@
 @media (max-width: 900px) {
   .duo,
   .takeaways { grid-template-columns: 1fr; }
+  .finding { grid-template-columns: 1fr; }
+  .finding .screen { max-width: 220px; }
 }
 
 @media (max-width: 600px) {

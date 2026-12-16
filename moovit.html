@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Moovit — Mirela Proença</title>
+  <meta name="description" content="Moovit: a team heuristic evaluation of the public transit app, made for the User Experience course at PUCPR." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="about.css" />
+  <link rel="stylesheet" href="projects.css" />
+  <style>
+    /* ---- Moovit: prints menores e problemas mais legíveis ---- */
+    .case--prints .screens { grid-template-columns: repeat(4, 180px); justify-content: start; }
+
+    .case--prints .finding { grid-template-columns: 180px minmax(0, 1fr); gap: var(--space-5); }
+    .case--prints .finding .screen { position: sticky; top: var(--space-4); }
+    .case--prints .finding__body { display: block; }
+
+    .case--prints .problem + .problem {
+      margin-top: var(--space-5);
+      padding-top: var(--space-5);
+      border-top: 1px solid var(--line);
+    }
+    .case--prints .problem .finding__title { margin: 0 0 var(--space-1-5); }
+
+    /* princípio e criticidade como etiquetas */
+    .case--prints .meta--tags { display: flex; flex-wrap: wrap; gap: var(--space-1); margin: 0 0 var(--space-3); }
+    .case--prints .meta--tags .meta__item {
+      display: inline-flex; align-items: baseline; gap: 6px;
+      padding: 6px 14px; border-radius: 999px; background: var(--surface);
+    }
+    .case--prints .meta--tags .meta__label,
+    .case--prints .meta--tags .meta__value { display: inline; margin: 0; font-size: var(--fs-sm); }
+    .case--prints .meta--tags .meta__label::after { content: ":"; }
+    .case--prints .meta--tags .sev--high { background: var(--red-soft); }
+    .case--prints .meta--tags .sev--high .meta__value { color: var(--red); }
+    .case--prints .meta--tags .sev--medium { background: #fff3d6; }
+    .case--prints .meta--tags .sev--medium .meta__value { color: #8a5a00; }
+    .case--prints .meta--tags .sev--low { background: #e6f4ec; }
+    .case--prints .meta--tags .sev--low .meta__value { color: #1d7a43; }
+
+    /* o que acontece / consequências / solução */
+    .case--prints .problem .prose { display: grid; gap: var(--space-2); max-width: 68ch; }
+    .case--prints .problem .prose p { margin: 0; }
+    .case--prints .problem .prose strong {
+      display: block; margin-bottom: 2px;
+      font-family: var(--font); font-size: var(--fs-xs); font-weight: 600;
+      letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft);
+    }
+
+    @media (max-width: 800px) {
+      .case--prints .screens { grid-template-columns: repeat(2, minmax(0, 160px)); }
+      .case--prints .finding { grid-template-columns: 1fr; gap: var(--space-3); }
+      .case--prints .finding .screen { position: static; max-width: 160px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+
+    <!-- ========== SIDEBAR ========== -->
+    <aside class="sidebar">
+      <a href="index.html" class="profile">
+        <img class="profile__photo" src="assets/mirela.jpeg" alt="Foto de Mirela Proença" />
+        <div class="profile__info">
+          <strong class="profile__name">Mirela Proença</strong>
+          <span class="profile__role">Product designer</span>
+        </div>
+      </a>
+
+      <nav class="nav" aria-label="Navegação principal">
+        <a href="index.html" class="nav__item">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-6h4v6"/></svg>
+          <span>Home</span>
+        </a>
+        <a href="about.html" class="nav__item">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.8-4 3.7-6 7.5-6s6.7 2 7.5 6"/></svg>
+          <span>Resume</span>
+        </a>
+        <a href="projects.html" class="nav__item nav__item--active" aria-current="page">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5V19h18V8.5H11L9 6H3z"/><path d="M3 10.5h18"/></svg>
+          <span>Projects</span>
+        </a>
+        <a href="contact.html" class="nav__item">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3 6 9 7 9-7"/></svg>
+          <span>Contact</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- ========== CONTEÚDO ========== -->
+    <main class="main">
+      <a href="projects.html" class="back">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg>
+        Back to gallery
+      </a>
+
+      <div class="case case--prints">
+
+        <!-- Cabeçalho -->
+        <header class="project-head">
+          <h1 class="hero__title">Moovit</h1>
+          <h2 class="hero__subtitle">Heuristic evaluation study</h2>
+          <p class="hero__text">
+            A team heuristic evaluation of Moovit, the public transit app. We followed one complete trip, found 12 usability problems and suggested how to fix each one.
+          </p>
+
+          <dl class="meta">
+            <div class="meta__item"><dt class="meta__label">Year</dt><dd class="meta__value">2026</dd></div>
+            <div class="meta__item"><dt class="meta__label">Course</dt><dd class="meta__value">User Experience, PUCPR</dd></div>
+            <div class="meta__item"><dt class="meta__label">Professor</dt><dd class="meta__value">Raquel Pasternak Glitz Kowalski</dd></div>
+            <div class="meta__item"><dt class="meta__label">Team</dt><dd class="meta__value">Mirela, Gabriela, Ana and Karina</dd></div>
+            <div class="meta__item"><dt class="meta__label">Role</dt><dd class="meta__value">UX evaluator</dd></div>
+            <div class="meta__item"><dt class="meta__label">Method</dt><dd class="meta__value">Heuristic evaluation</dd></div>
+          </dl>
+
+          <div style="margin-top: var(--space-4)">
+            <a href="https://www.behance.net/gallery/251568669/Estudo-Avaliacao-Heuristica-Moovit" class="btn btn--outline" target="_blank" rel="noopener noreferrer">
+              View on Behance
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6"/><path d="M8 6h10v10"/></svg>
+            </a>
+          </div>
+
+          <figure class="cover">
+            <img src="assets/projects/moovit-cover.jpg" alt="Moovit project cover" />
+          </figure>
+        </header>
+
+        <!-- Visão geral -->
+        <section class="block" aria-labelledby="overview-title">
+          <h2 id="overview-title" class="block__title">Overview</h2>
+          <div class="prose">
+            <p>Moovit is an urban mobility app that brings together public transit, micromobility and ride-hailing.</p>
+            <p>For the User Experience course at PUCPR, our team of four evaluated one complete task in the app: planning and following a public transit trip, from choosing a destination to the end of the route. The result was an evaluation report with the app's strengths, the problems we found, how severe they are and how they could be solved.</p>
+          </div>
+        </section>
+
+        <!-- Papel e método -->
+        <section class="duo" aria-label="Meu papel e método">
+          <article class="note note--filled">
+            <h2 class="note__title">My role</h2>
+            <p>Within our pair, we split the screens. On my own, I analyzed the home screen and the search results: problems 01 and 02, including the only one rated high severity. For each one, I named the principle it breaks, described the impact on the user and proposed a solution. Gabriela analyzed the departure time and the route options (problems 03 to 07).</p>
+          </article>
+          <article class="note">
+            <h2 class="note__title">The method</h2>
+            <p>We used Bastien and Scapin's ergonomic criteria: guidance, workload, explicit control and compatibility. Each problem was rated low, medium or high severity and paired with a suggested solution.</p>
+          </article>
+        </section>
+
+        <!-- Como trabalhamos -->
+        <section class="block" aria-labelledby="team-title">
+          <h2 id="team-title" class="block__title">How we worked</h2>
+          <div class="prose">
+            <p>As a team, we collected 16 screens from the app and narrowed them down to the 8 that make up the trip. Then we split into two pairs, each responsible for half of the flow: Gabriela and I took the start of the trip and divided its screens between us, while Ana and Karina took the trip itself. In the end, we brought all the analyses together in a single report.</p>
+          </div>
+        </section>
+
+        <!-- Fluxo avaliado -->
+        <section class="block" aria-labelledby="flow-title">
+          <h2 id="flow-title" class="block__title">The flow we evaluated</h2>
+
+          <div class="screens">
+            <figure class="screen">
+              <div class="screen__img"><img src="assets/projects/moovit-flow-1.png" alt="Moovit home screen with the search field" loading="lazy" /></div>
+              <figcaption>Home and search</figcaption>
+            </figure>
+            <figure class="screen">
+              <div class="screen__img"><img src="assets/projects/moovit-flow-2.png" alt="Search results for a destination" loading="lazy" /></div>
+              <figcaption>Search results</figcaption>
+            </figure>
+            <figure class="screen">
+              <div class="screen__img"><img src="assets/projects/moovit-flow-3.png" alt="Departure time settings" loading="lazy" /></div>
+              <figcaption>Departure time</figcaption>
+            </figure>
+            <figure class="screen">
+              <div class="screen__img"><img src="assets/projects/moovit-flow-4.png" alt="List of route options" loading="lazy" /></div>
+              <figcaption>Route options</figcaption>
+            </figure>
+            <figure class="screen">
+              <div class="screen__img"><img src="assets/projects/moovit-flow-5.png" alt="Overview of the selected trip" loading="lazy" /></div>
+              <figcaption>Trip overview</figcaption>
+            </figure>
+            <figure class="screen">
+              <div class="screen__img"><img src="assets/projects/moovit-flow-6.png" alt="List of trip steps over the map" loading="lazy" /></div>
+              <figcaption>Trip steps</figcaption>
+            </figure>
+            <figure class="screen">
+              <div class="screen__img"><img src="assets/projects/moovit-flow-7.png" alt="Active navigation screen" loading="lazy" /></div>
+              <figcaption>Active navigation</figcaption>
+            </figure>
+            <figure class="screen">
+              <div class="screen__img"><img src="assets/projects/moovit-flow-8.png" alt="Pop-up with the close button in the top left corner" loading="lazy" /></div>
+              <figcaption>Pop-up</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- Pontos positivos -->
+        <section class="block" aria-labelledby="strengths-title">
+          <h2 id="strengths-title" class="block__title">What works well</h2>
+
+          <div class="takeaways">
+            <article class="takeaway">
+              <span class="timeline__star" aria-hidden="true"></span>
+              <h3 class="takeaway__title">Clear guidance along the route</h3>
+              <p>A map of the route, the trip steps in order and detailed route information help people follow the trip without memorizing it. Autocomplete gives instant feedback while typing the destination.</p>
+            </article>
+            <article class="takeaway">
+              <span class="timeline__star" aria-hidden="true"></span>
+              <h3 class="takeaway__title">Search front and center</h3>
+              <p>The search field is centered and prominent on the home screen, and main actions like "Start" stand out by color, so people quickly see what to do.</p>
+            </article>
+            <article class="takeaway">
+              <span class="timeline__star" aria-hidden="true"></span>
+              <h3 class="takeaway__title">Familiar patterns</h3>
+              <p>The origin and destination selector follows patterns people already know from apps like Google Maps and airline websites, which makes Moovit easier to learn.</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- Problemas: início da viagem (Mirela e Gabriela) -->
+        <section class="block" aria-labelledby="findings-title">
+          <h2 id="findings-title" class="block__title">Problems at the start of the trip</h2>
+          <div class="prose" style="margin-bottom: var(--space-5)">
+            <p>Problems 01 and 02 analyzed by Mirela, 03 to 07 by Gabriela.</p>
+          </div>
+
+          <article class="finding">
+            <figure class="screen">
+              <div class="screen__img"><img src="assets/projects/moovit-phone-1.png" alt="Moovit home screen with the station card, a promo banner and an ad highlighted" loading="lazy" /></div>
+              <figcaption>Home screen</figcaption>
+            </figure>
+            <div class="finding__body">
+              
+              <div class="problem">
+  <h3 class="finding__title">01. Too much information on the home screen</h3>
+                <dl class="meta meta--tags">
+                  <div class="meta__item"><dt class="meta__label">Principle broken</dt><dd class="meta__value">Workload: information density</dd></div>
+                  <div class="meta__item sev--medium"><dt class="meta__label">Severity</dt><dd class="meta__value">Medium</dd></div>
+                </dl>
+                <div class="prose">
+                  <p><strong>What happens:</strong> The search field should be the main element, but it competes for attention with the station card, many visual indicators and a promo banner. All this makes it harder to focus on the main task: searching for a destination.</p>
+                  <p><strong>Why it matters:</strong> People take longer to start, because they first need to work out what matters on the screen. Filtering relevant information from so many elements adds cognitive effort, and secondary content like the banner is distracting.</p>
+                  <p><strong>Suggested fix:</strong> Reduce or delay secondary elements such as promotions until after the search. Simplify the station card to the essentials, and make the search field stand out with more contrast or space around it.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="finding">
+            <figure class="screen">
+              <div class="screen__img"><img src="assets/projects/moovit-phone-2.png" alt="Search results for Shopping Barigui, with the mall and stores inside it shown the same way" loading="lazy" /></div>
+              <figcaption>Search results</figcaption>
+            </figure>
+            <div class="finding__body">
+              
+              <div class="problem">
+  <h3 class="finding__title">02. Ambiguous search results</h3>
+                <dl class="meta meta--tags">
+                  <div class="meta__item"><dt class="meta__label">Principle broken</dt><dd class="meta__value">Compatibility</dd></div>
+                  <div class="meta__item sev--high"><dt class="meta__label">Severity</dt><dd class="meta__value">High</dd></div>
+                </dl>
+                <div class="prose">
+                  <p><strong>What happens:</strong> Searching for "shopping barigui" returns the mall and the stores and restaurants inside it, all shown the same way. Nothing sets the main destination apart, which breaks what people expect: to find it right away.</p>
+                  <p><strong>Why it matters:</strong> People may hesitate over which option is right, pick the wrong place and take longer to decide, which leads to frustration.</p>
+                  <p><strong>Suggested fix:</strong> Show the main destination first and make it easy to spot, with a different size, color or a "main" label. Group the other results under a category like "inside this place".</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="finding">
+            <figure class="screen">
+              <div class="screen__img"><img src="assets/projects/moovit-flow-3.png" alt="Departure time settings" loading="lazy" /></div>
+              <figcaption>Departure time</figcaption>
+            </figure>
+            <div class="finding__body">
+              
+              <div class="problem">
+  <h3 class="finding__title">03. A duplicate time control</h3>
+                <dl class="meta meta--tags">
+                  <div class="meta__item"><dt class="meta__label">Principle broken</dt><dd class="meta__value">Workload: brevity and information density</dd></div>
+                  <div class="meta__item sev--medium"><dt class="meta__label">Severity</dt><dd class="meta__value">Medium</dd></div>
+                </dl>
+                <div class="prose">
+                  <p><strong>What happens:</strong> A separate control moves the departure time by 15 minutes, but the main "Leave now" selector already lets people choose any time.</p>
+                  <p><strong>Why it matters:</strong> It adds visual noise and leaves people wondering what it is for. When someone is in a hurry, duplicate controls split their attention and can lead to mistakes.</p>
+                  <p><strong>Suggested fix:</strong> Remove the "+/- 15 min" control and keep time changes in the main selector only.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="finding">
+            <figure class="screen">
+              <div class="screen__img"><img src="assets/projects/moovit-flow-4.png" alt="List of route options" loading="lazy" /></div>
+              <figcaption>Route options</figcaption>
+            </figure>
+            <div class="finding__body">
+              
+              <div class="problem">
+  <h3 class="finding__title">04. Carbon estimates compete with key information</h3>
+                <dl class="meta meta--tags">
+                  <div class="meta__item"><dt class="meta__label">Principle broken</dt><dd class="meta__value">Workload: information density</dd></div>
+                  <div class="meta__item sev--low"><dt class="meta__label">Severity</dt><dd class="meta__value">Low</dd></div>
+                </dl>
+                <div class="prose">
+                  <p><strong>What happens:</strong> The route cards show an estimate of CO2 emissions next to the departure time and the line number.</p>
+                  <p><strong>Why it matters:</strong> At rush hour, people need to spot the next bus at a glance. Secondary data on the card makes the essential information harder to scan.</p>
+                  <p><strong>Suggested fix:</strong> Keep only the wait time, line name and number on the card, and move the CO2 estimate to the route details.</p>
+                </div>
+              </div>
+
+              
+              <div class="problem">
+  <h3 class="finding__title">05. Too many buttons look important</h3>
+                <dl class="meta meta--tags">
+                  <div class="meta__item"><dt class="meta__label">Principle broken</dt><dd class="meta__value">Guidance: distinction by format</dd></div>
+                  <div class="meta__item sev--medium"><dt class="meta__label">Severity</dt><dd class="meta__value">Medium</dd></div>
+                </dl>
+                <div class="prose">
+                  <p><strong>What happens:</strong> Buttons with strong visual weight, like "Payment", don't lead to anything essential for planning a trip. Nothing sets the main action apart from extra features.</p>
+                  <p><strong>Why it matters:</strong> People may tap highlighted elements that don't help with their goal, which wastes time and adds effort.</p>
+                  <p><strong>Suggested fix:</strong> Keep a single clear primary button per screen, and show extra services as secondary or text-only buttons.</p>
+                </div>
+              </div>
+
+              
+              <div class="problem">
+  <h3 class="finding__title">06. Taxi and Uber come before public transit</h3>
+                <dl class="meta meta--tags">
+                  <div class="meta__item"><dt class="meta__label">Principle broken</dt><dd class="meta__value">Compatibility</dd></div>
+                  <div class="meta__item sev--medium"><dt class="meta__label">Severity</dt><dd class="meta__value">Medium</dd></div>
+                </dl>
+                <div class="prose">
+                  <p><strong>What happens:</strong> Private transport options appear at the top of the list, even though most people using the app take public transit.</p>
+                  <p><strong>Why it matters:</strong> People have to scroll to find buses and trains, which is frustrating and makes the app less efficient.</p>
+                  <p><strong>Suggested fix:</strong> Show public transit first, matching what people expect from the app.</p>
+                </div>
+              </div>
+
+              
+              <div class="problem">
+  <h3 class="finding__title">07. Ads mixed into the results</h3>
+                <dl class="meta meta--tags">
+                  <div class="meta__item"><dt class="meta__label">Principle broken</dt><dd class="meta__value">Workload: information density</dd></div>
+                  <div class="meta__item sev--low"><dt class="meta__label">Severity</dt><dd class="meta__value">Low</dd></div>
+                </dl>
+                <div class="prose">
+                  <p><strong>What happens:</strong> One ad appears between the route cards and another is fixed at the bottom of the screen.</p>
+                  <p><strong>Why it matters:</strong> Ads inside the results break the reading flow and make the interface feel cluttered and less trustworthy.</p>
+                  <p><strong>Suggested fix:</strong> Keep ads in a single, less intrusive spot, and never between the route cards.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Problemas: durante a viagem (Ana e Karina) -->
+        <section class="block" aria-labelledby="findings-trip-title">
+          <h2 id="findings-trip-title" class="block__title">Problems during the trip</h2>
+          <div class="prose" style="margin-bottom: var(--space-5)">
+            <p>Analyzed by Ana and Karina.</p>
+          </div>
+
+          <article class="finding">
+            <figure class="screen">
+              <div class="screen__img"><img src="assets/projects/moovit-flow-5.png" alt="Overview of the selected trip" loading="lazy" /></div>
+              <figcaption>Trip overview</figcaption>
+            </figure>
+            <div class="finding__body">
+              
+              <div class="problem">
+  <h3 class="finding__title">08. Too much on the trip screen</h3>
+                <dl class="meta meta--tags">
+                  <div class="meta__item"><dt class="meta__label">Principle broken</dt><dd class="meta__value">Workload: information density</dd></div>
+                  <div class="meta__item sev--medium"><dt class="meta__label">Severity</dt><dd class="meta__value">Medium</dd></div>
+                </dl>
+                <div class="prose">
+                  <p><strong>What happens:</strong> The screen shows everything at once: the map, several action buttons (some repeated), times, suggested lines, environmental impact, a detailed address and ads.</p>
+                  <p><strong>Why it matters:</strong> Attention gets scattered, and it is harder to pick out what matters for a quick decision, especially outdoors or in a hurry.</p>
+                  <p><strong>Suggested fix:</strong> Put the selected route first. Move secondary content, like environmental impact and ads, further down or into sections that expand on tap.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="finding">
+            <figure class="screen">
+              <div class="screen__img"><img src="assets/projects/moovit-flow-6.png" alt="List of trip steps over the map" loading="lazy" /></div>
+              <figcaption>Trip steps</figcaption>
+            </figure>
+            <div class="finding__body">
+              
+              <div class="problem">
+  <h3 class="finding__title">09. The step list covers the map</h3>
+                <dl class="meta meta--tags">
+                  <div class="meta__item"><dt class="meta__label">Principle broken</dt><dd class="meta__value">Guidance: grouping by location</dd></div>
+                  <div class="meta__item sev--medium"><dt class="meta__label">Severity</dt><dd class="meta__value">Medium</dd></div>
+                </dl>
+                <div class="prose">
+                  <p><strong>What happens:</strong> The floating panel with the trip steps sits on top of the map, and the two compete for the same space with no clear separation.</p>
+                  <p><strong>Why it matters:</strong> People have to split their attention, which makes it harder to connect where they are on the map with the list of stops.</p>
+                  <p><strong>Suggested fix:</strong> Adjust the size of the panel, or make it easier to switch between the map and the list, so the stops never hide important parts of the map.</p>
+                </div>
+              </div>
+
+              
+              <div class="problem">
+  <h3 class="finding__title">10. The current step doesn't stand out</h3>
+                <dl class="meta meta--tags">
+                  <div class="meta__item"><dt class="meta__label">Principle broken</dt><dd class="meta__value">Guidance: orientation</dd></div>
+                  <div class="meta__item sev--medium"><dt class="meta__label">Severity</dt><dd class="meta__value">Medium</dd></div>
+                </dl>
+                <div class="prose">
+                  <p><strong>What happens:</strong> Nothing strongly highlights the step happening right now, like the current stop or the next action. The dots on the route line lack the contrast or motion to show progress.</p>
+                  <p><strong>Why it matters:</strong> People lose track of where they are and need to read the list to check, which can make them miss their stop.</p>
+                  <p><strong>Suggested fix:</strong> Give the current step a different color or a larger icon, and add clearer visual and sound alerts as the destination gets close.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="finding">
+            <figure class="screen">
+              <div class="screen__img"><img src="assets/projects/moovit-flow-7.png" alt="Active navigation screen" loading="lazy" /></div>
+              <figcaption>Active navigation</figcaption>
+            </figure>
+            <div class="finding__body">
+              
+              <div class="problem">
+  <h3 class="finding__title">11. Ads during navigation</h3>
+                <dl class="meta meta--tags">
+                  <div class="meta__item"><dt class="meta__label">Principle broken</dt><dd class="meta__value">Workload: information density and conciseness</dd></div>
+                  <div class="meta__item sev--low"><dt class="meta__label">Severity</dt><dd class="meta__value">Low</dd></div>
+                </dl>
+                <div class="prose">
+                  <p><strong>What happens:</strong> Ad banners take up prime space on the screen while people are following the route.</p>
+                  <p><strong>Why it matters:</strong> People have to filter out irrelevant content while on the move, which splits their attention and makes directions harder to read.</p>
+                  <p><strong>Suggested fix:</strong> Pause third-party ads during active navigation, so the screen focuses only on guiding the person.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="finding">
+            <figure class="screen">
+              <div class="screen__img"><img src="assets/projects/moovit-flow-8.png" alt="Pop-up with the close button in the top left corner" loading="lazy" /></div>
+              <figcaption>Pop-up</figcaption>
+            </figure>
+            <div class="finding__body">
+              
+              <div class="problem">
+  <h3 class="finding__title">12. A close button out of reach</h3>
+                <dl class="meta meta--tags">
+                  <div class="meta__item"><dt class="meta__label">Principle broken</dt><dd class="meta__value">Explicit control: easy exits</dd></div>
+                  <div class="meta__item sev--low"><dt class="meta__label">Severity</dt><dd class="meta__value">Low</dd></div>
+                </dl>
+                <div class="prose">
+                  <p><strong>What happens:</strong> The pop-up's "X" sits in the top left corner, out of thumb reach for someone using the phone with one hand on the way somewhere.</p>
+                  <p><strong>Why it matters:</strong> People need to change their grip or use the other hand, which slows them down and can even make them drop the phone on public transport.</p>
+                  <p><strong>Suggested fix:</strong> Move the close button to the top right or the bottom of the screen, or let people close the pop-up by tapping outside it.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Navegação entre projetos (o último volta para o primeiro) -->
+        <nav class="next" aria-label="Outros projetos">
+          <a href="projects.html" class="btn btn--outline">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg>
+            Back to gallery
+          </a>
+          <a href="cleck.html" class="btn btn--primary">
+            Next: Cleck!
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6"/><path d="M8 6h10v10"/></svg>
+          </a>
+        </nav>
+
+      </div>
+    </main>
+  </div>
+  <script src="i18n.js"></script>
+</body>
+</html>
