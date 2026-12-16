@@ -14,7 +14,13 @@
   <link rel="stylesheet" href="projects.css" />
   <style>
     /* ---- Moovit: prints menores e problemas mais legíveis ---- */
-    .case--prints .screens { grid-template-columns: repeat(4, 180px); justify-content: start; }
+    .case--prints .screens {
+      grid-template-columns: repeat(4, minmax(0, 200px));
+      justify-content: space-between;
+      row-gap: var(--space-6);
+    }
+
+    .case--prints .screen__img { border-radius: 12px; }
 
     .case--prints .finding { grid-template-columns: 180px minmax(0, 1fr); gap: var(--space-5); }
     .case--prints .finding .screen { position: sticky; top: var(--space-4); }
@@ -53,7 +59,7 @@
     }
 
     @media (max-width: 800px) {
-      .case--prints .screens { grid-template-columns: repeat(2, minmax(0, 160px)); }
+      .case--prints .screens { grid-template-columns: repeat(2, minmax(0, 160px)); justify-content: space-around; row-gap: var(--space-4); }
       .case--prints .finding { grid-template-columns: 1fr; gap: var(--space-3); }
       .case--prints .finding .screen { position: static; max-width: 160px; }
     }
