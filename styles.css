@@ -149,9 +149,28 @@ svg {
   color: var(--text);
 }
 
-.nav__item--active {
+.nav__item--active,
+.nav__item--active:hover {
   background: var(--red-soft);
   color: var(--red);
+}
+
+/* ---------- Troca de página suave ----------
+   A barra lateral fica parada e só o conteúdo faz um fade rápido.
+   Navegadores sem suporte trocam de página normalmente. */
+@view-transition { navigation: auto; }
+
+.sidebar { view-transition-name: sidebar; }
+
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: 0.18s; }
+
+::view-transition-group(sidebar),
+::view-transition-old(sidebar),
+::view-transition-new(sidebar) { animation: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
 }
 
 /* ---------- Conteúdo principal ---------- */
